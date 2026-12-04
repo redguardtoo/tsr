@@ -1,0 +1,46 @@
+* Simple symbol renaming with Tree-sitter
+Rename simple TypeScript/TSX identifiers in Emacs using built-in Tree-sitter.
+
+No LSP required. No external tools required.
+
+This package provides a lightweight alternative to LSP-based symbol renaming for simple use cases.
+
+* Install and Setup
+Place `tsr.el` under your Emacs [[https://www.emacswiki.org/emacs/LoadPath][Load Path]], then add the following to your configuration,
+#+begin_src emacs-lisp
+(require 'tsr)
+#+end_src
+
+Make sure the TypeScript and TSX Tree-sitter grammars are installed and available in Emacs.
+
+* Usage
+Move point to a variable, function, or parameter name, then run:
+=M-x tsr-rename=
+
+Enter the new name and confirm the changes.
+
+All matching references in the current buffer are renamed together.
+
+* Supported Features
+- Simple =let= and =const= variables.
+- Function declarations.
+- Simple function parameters.
+- Arrow function parameters.
+- Basic lexical scope resolution.
+- =for= loop variable declarations.
+
+* Limitations
+This package intentionally supports only simple cases,
+- TypeScript and TSX only.
+- Current buffer only; no cross-file renaming.
+- Destructuring and unsupported declaration types are not handled.
+- No full TypeScript semantic analysis.
+- Ambiguous or potentially unsafe cases are rejected rather than guessed.
+
+* Contact me
+Report bugs at [[https://github.com/redguardtoo/tsr]].
+
+* License
+This program is free software: you can redistribute it and/or modify it under the terms of the [[file:LICENSE][GNU General Public License]] as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the [[file:LICENSE][GNU General Public License]] for more details.
